@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Belgium VisaOnWeb Assistant Pro",
+  "version": "2.0.0",
+  "description": "High-speed auto-fill assistant for Belgium VisaOnWeb (visaonweb.diplomatie.be) with multi-client support.",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs",
+    "proxy",
+    "webRequest",
+    "webRequestAuthProvider"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Belgium VisaOnWeb Assistant",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://visaonweb.diplomatie.be/*",
+        "https://*.diplomatie.be/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
